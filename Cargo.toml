@@ -18,6 +18,16 @@ mp4 = "0.14"
 [dev-dependencies]
 tempfile = "3"
 
+# Embeds the icon and version info into the .exe (see build.rs / assets/app.rc)
+[build-dependencies]
+embed-resource = "3"
+
+# Distributable build: smaller .exe for the installer
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
 # Recommended by GPUI Kit: optimize hot path crates in dev builds for usable runtime speed.
 [profile.dev.package]
 gpui-pre = { opt-level = 3 }

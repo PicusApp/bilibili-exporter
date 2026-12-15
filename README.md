@@ -18,13 +18,23 @@ B 站客户端把视频/音频分别存为带 9 字节伪头的 fMP4 分段（`.
 
 ## 构建与运行
 
-需要 Rust 1.92+（MSVC 工具链）与 Visual Studio 2022 生成工具（C++ 工作负载）：
+需要 Rust 1.92+（MSVC 工具链）与 Visual Studio 2022 生成工具（C++ 工作负载，含 Windows SDK —— `build.rs` 用其中的 `rc.exe` 把图标和版本信息嵌入 exe）：
 
 ```sh
 cargo run --release
 ```
 
 Windows 下使用 DirectX 12 渲染（GPUI），无需任何外部依赖。
+
+### 构建安装包
+
+安装 [Inno Setup](https://jrsoftware.org/isinfo.php) 6.3+（`winget install --id JRSoftware.InnoSetup -e`），然后：
+
+```sh
+powershell -File installer\build.ps1   # 已有 release 构建时可加 -SkipBuild
+```
+
+产物：`target\installer\Bilibili-Exporter-<版本>-x64-Setup.exe`（版本号取自 `Cargo.toml`）。安装向导为简体中文 / 英文，默认仅为当前用户安装、无需管理员权限。`installer\ChineseSimplified.isl` 取自 [Inno Setup 官方仓库](https://github.com/jrsoftware/issrc/blob/main/Files/Languages/ChineseSimplified.isl)。
 
 ## 测试
 
